@@ -1,0 +1,19 @@
+{
+  "name": "matt-might-proofreader",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "test": "node --experimental-strip-types --test test/*.test.mjs",
+    "check": "tsc --noEmit && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@codemirror/lint": "^6.8.5",
+    "@codemirror/view": "^6.38.0",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.0",
+    "obsidian": "^1.16.0",
+    "typescript": "^5.9.0"
+  }
+}

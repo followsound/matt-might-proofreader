@@ -1,0 +1,9 @@
+{
+  "id": "matt-might-proofreader",
+  "name": "Might's Writing Checks",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Review possible passive voice, vague wording and adjacent repeated words in Markdown notes. Runs locally.",
+  "author": "Sam Clark",
+  "isDesktopOnly": false
+}

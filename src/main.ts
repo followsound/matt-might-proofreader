@@ -17,7 +17,7 @@ export default class MightWritingChecks extends Plugin {
     this.addCommand({ id: 'toggle-live-checks', name: 'Toggle live writing checks', callback: async () => {
       this.settings.live = !this.settings.live;
       await this.persist();
-      new Notice(`Might's Writing Checks: live checks ${this.settings.live ? 'on' : 'off'}`);
+      new Notice(`Might Writing Checks: live checks ${this.settings.live ? 'on' : 'off'}`);
     }});
     this.addRibbonIcon('scan-text', 'Check note for writing issues', () => {
       const view = this.app.workspace.getActiveViewOfType(MarkdownView);
@@ -57,7 +57,7 @@ class ChecksSettings extends PluginSettingTab {
   constructor(app: App, private plugin: MightWritingChecks) {super(app, plugin);}
   display(): void {
     const {containerEl} = this; containerEl.empty();
-    containerEl.createEl('h2', {text: "Might's Writing Checks"});
+    containerEl.createEl('h2', {text: "Might Writing Checks"});
     containerEl.createEl('p', {text: 'All checks run locally in Obsidian. These are review prompts, not automatic corrections. Manual checks run on the current note or selection; live lint is off by default.'});
     const entries: Array<[keyof Settings, string, string]> = [
       ['passive', 'Possible passive voice', 'Heuristic based on be + past participle; expect false positives.'],

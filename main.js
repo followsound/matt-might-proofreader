@@ -149,11 +149,8 @@ var ChecksSettings = class extends import_obsidian.PluginSettingTab {
     super(app, plugin);
     this.plugin = plugin;
   }
-  display() {
-    const { containerEl } = this;
-    containerEl.empty();
-    containerEl.createEl("h2", { text: "Might Writing Checks" });
-    containerEl.createEl("p", { text: "All checks run locally in Obsidian. These are review prompts, not automatic corrections. Manual checks run on the current note or selection; live lint is off by default." });
+  // Rendered and indexed by Obsidian's declarative settings API (1.13+).
+  getSettingDefinitions() {
     const entries = [
       ["passive", "Possible passive voice", "Heuristic based on be + past participle; expect false positives."],
       ["weasel", "Weasel words", "Matt Might's list of vague and intensifying words."],
@@ -162,9 +159,23 @@ var ChecksSettings = class extends import_obsidian.PluginSettingTab {
       ["semicolonList", "Semicolons in complex lists", "Suggest semicolons for a narrow pattern of comma-containing list items."],
       ["live", "Live editor warnings", "Underline possible issues while typing; manual check works without it."]
     ];
-    for (const [key, name, desc] of entries) new import_obsidian.Setting(containerEl).setName(name).setDesc(desc).addToggle((toggle) => toggle.setValue(this.plugin.settings[key]).onChange(async (value) => {
-      this.plugin.settings[key] = value;
-      await this.plugin.persist();
-    }));
+    return [{
+      type: "group",
+      heading: "Might Writing Checks",
+      items: [
+        { name: "About these checks", desc: "All checks run locally. Suggestions are review prompts, not automatic corrections. Manual checks work on the current note or selection; live lint is off by default." },
+        ...entries.map(([key, name, desc]) => ({
+          name,
+          desc,
+          // Render preserves the existing side effect: refresh open lints on change.
+          render: (setting) => {
+            setting.addToggle((toggle) => toggle.setValue(this.plugin.settings[key]).onChange(async (value) => {
+              this.plugin.settings[key] = value;
+              await this.plugin.persist();
+            }));
+          }
+        }))
+      ]
+    }];
   }
 };

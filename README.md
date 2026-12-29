@@ -13,7 +13,7 @@ npm install
 npm run check
 ```
 
-**Install from GitHub via BRAT:** install the BRAT community plugin, run **Plugins: Add a beta plugin for testing**, paste `https://github.com/followsound/matt-might-proofreader` and select version `0.1.2`. BRAT installs the `main.js` and `manifest.json` release assets. Enable **Might Writing Checks** in Settings → Community plugins. GitHub releases, not the source branch, are the installation source; this is not yet in Obsidian's official Community Plugins catalogue.
+**Install from GitHub via BRAT:** install the BRAT community plugin, run **Plugins: Add a beta plugin for testing**, paste `https://github.com/followsound/matt-might-proofreader` and select version `0.1.3`. BRAT installs the `main.js` and `manifest.json` release assets. Enable **Might Writing Checks** in Settings → Community plugins. GitHub releases, not the source branch, are the installation source; this is not yet in Obsidian's official Community Plugins catalogue.
 
 **Manual install:** copy `manifest.json` and the built `main.js` into `<your-vault>/.obsidian/plugins/matt-might-proofreader/`; enable it in **Settings → Community plugins**. If Obsidian is already open, reload the app or restart it.
 

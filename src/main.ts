@@ -1,4 +1,4 @@
-import { App, Editor, MarkdownView, Notice, Plugin, PluginSettingTab, Setting } from 'obsidian';
+import { App, Editor, MarkdownView, Notice, Plugin, PluginSettingTab, SettingDefinitionItem } from 'obsidian';
 import { Diagnostic, forceLinting, linter, lintGutter } from '@codemirror/lint';
 import { EditorView } from '@codemirror/view';
 import { defaults, Options, scan } from './scanner';
@@ -54,11 +54,10 @@ export default class MightWritingChecks extends Plugin {
 }
 
 class ChecksSettings extends PluginSettingTab {
-  constructor(app: App, private plugin: MightWritingChecks) {super(app, plugin);}
-  display(): void {
-    const {containerEl} = this; containerEl.empty();
-    containerEl.createEl('h2', {text: "Might Writing Checks"});
-    containerEl.createEl('p', {text: 'All checks run locally in Obsidian. These are review prompts, not automatic corrections. Manual checks run on the current note or selection; live lint is off by default.'});
+  constructor(app: App, private plugin: MightWritingChecks) { super(app, plugin); }
+
+  // Rendered and indexed by Obsidian's declarative settings API (1.13+).
+  getSettingDefinitions(): SettingDefinitionItem<keyof Settings>[] {
     const entries: Array<[keyof Settings, string, string]> = [
       ['passive', 'Possible passive voice', 'Heuristic based on be + past participle; expect false positives.'],
       ['weasel', 'Weasel words', "Matt Might's list of vague and intensifying words."],
@@ -67,6 +66,23 @@ class ChecksSettings extends PluginSettingTab {
       ['semicolonList', 'Semicolons in complex lists', 'Suggest semicolons for a narrow pattern of comma-containing list items.'],
       ['live', 'Live editor warnings', 'Underline possible issues while typing; manual check works without it.']
     ];
-    for (const [key,name,desc] of entries) new Setting(containerEl).setName(name).setDesc(desc).addToggle(toggle => toggle.setValue(this.plugin.settings[key]).onChange(async value => { this.plugin.settings[key] = value; await this.plugin.persist(); }));
+    return [{
+      type: 'group',
+      heading: 'Might Writing Checks',
+      items: [
+        { name: 'About these checks', desc: 'All checks run locally. Suggestions are review prompts, not automatic corrections. Manual checks work on the current note or selection; live lint is off by default.' },
+        ...entries.map(([key, name, desc]) => ({
+          name,
+          desc,
+          // Render preserves the existing side effect: refresh open lints on change.
+          render: (setting: import('obsidian').Setting) => {
+            setting.addToggle(toggle => toggle.setValue(this.plugin.settings[key]).onChange(async value => {
+              this.plugin.settings[key] = value;
+              await this.plugin.persist();
+            }));
+          }
+        }))
+      ]
+    }];
   }
 }

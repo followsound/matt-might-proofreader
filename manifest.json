@@ -1,7 +1,7 @@
 {
   "id": "matt-might-proofreader",
   "name": "Might Writing Checks",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "minAppVersion": "1.16.2",
   "description": "Review possible passive voice, vague wording, repeated words, Oxford commas, and complex lists in Markdown notes. Runs locally.",
   "author": "Sam Clark",
